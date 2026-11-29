@@ -1,7 +1,7 @@
 /* 網站內容。這個檔案由編輯畫面「匯出網站」自動產生，一般不需要手動修改。 */
 window.SITE_DATA = {
- "siteId": "hhf-story",
- "exportedAt": 0,
+ "siteId": "hhf-story-final",
+ "exportedAt": 1795965589265,
  "site": {
   "brand": "漂流與歸根",
   "footBig": "漂流與歸根",
@@ -15,18 +15,18 @@ window.SITE_DATA = {
   "contact": "",
   "updated": "",
   "links": [],
-  "audio": "",
-  "ui": {}
+  "audio": "audio/a-kind-of-hope.mp3",
+  "ui": {},
+  "audioCredit": "背景音樂：'A Kind Of Hope' by Scott Buckley - released under CC-BY 4.0. www.scottbuckley.com.au"
  },
  "pages": [
   {
-   "id": "introduction",
    "kind": "intro",
    "navLabel": "首頁",
    "status": "open",
    "heroEn": "",
    "heroZh": "漂流與歸根",
-   "heroSub": "一個廣西少年、一座越南小島，與他在台灣的七十年",
+   "heroSub": "重塑富國島老兵的生命史",
    "index": "pages",
    "sections": [
     {
@@ -35,17 +35,17 @@ window.SITE_DATA = {
      "label": "",
      "hideTitle": true,
      "thumb": "",
-     "bg": "images/v-troops.jpg",
-     "bgType": "image",
+     "bg": "images/fmx1yswkbzd3.mp4",
+     "bgType": "video",
      "bgCaption": "海邊列隊的部隊。",
      "bgSource": "搶救遷臺歷史記憶庫〈【人物故事】陶如朗｜我在富國島的日子〉影片截圖；影片標示照片來源：國發會檔案局",
      "bgSourceUrl": "",
      "blocks": []
     }
-   ]
+   ],
+   "id": "introduction"
   },
   {
-   "id": "chapter-1",
    "kind": "chapter",
    "navLabel": "01",
    "status": "open",
@@ -62,7 +62,7 @@ window.SITE_DATA = {
      "thumb": "",
      "bg": "images/v-drill.jpg",
      "bgType": "image",
-     "bgCaption": "沙地上操練的隊伍。",
+     "bgCaption": "富國島上操練",
      "bgSource": "搶救遷臺歷史記憶庫〈【人物故事】陶如朗｜我在富國島的日子〉影片截圖；影片標示照片來源：國發會檔案局",
      "bgSourceUrl": "",
      "blocks": [
@@ -96,9 +96,9 @@ window.SITE_DATA = {
      "label": "01",
      "hideTitle": false,
      "thumb": "",
-     "bg": "images/v-lineup.jpg",
+     "bg": "images/fmx1wfcj4ybm.jpg",
      "bgType": "image",
-     "bgCaption": "列隊的軍民。",
+     "bgCaption": "",
      "bgSource": "搶救遷臺歷史記憶庫〈【人物故事】陶如朗｜我在富國島的日子〉影片截圖；影片標示照片來源：國發會檔案局",
      "bgSourceUrl": "",
      "blocks": [
@@ -110,7 +110,7 @@ window.SITE_DATA = {
        ],
        "items": [
         {
-         "image": "images/map-huangjie.jpg",
+         "image": "images/fmx1wcun3e85.png",
          "label": "黃杰第一兵團殘部撤退路線圖",
          "desc": "",
          "source": "黃翔瑜編，《富國島留越國軍史料彙編（一）入越交涉》，國史館，頁424"
@@ -134,7 +134,7 @@ window.SITE_DATA = {
      "thumb": "",
      "bg": "images/v-huts.jpg",
      "bgType": "image",
-     "bgCaption": "茅草搭成的營房。",
+     "bgCaption": "",
      "bgSource": "搶救遷臺歷史記憶庫〈【人物故事】陶如朗｜我在富國島的日子〉影片截圖；影片標示照片來源：國發會檔案局",
      "bgSourceUrl": "",
      "blocks": [
@@ -182,7 +182,7 @@ window.SITE_DATA = {
      "thumb": "",
      "bg": "images/v-beach.jpg",
      "bgType": "image",
-     "bgCaption": "沙灘上背著行李的人群，遠處停著一艘船。",
+     "bgCaption": "",
      "bgSource": "搶救遷臺歷史記憶庫〈【人物故事】陶如朗｜我在富國島的日子〉影片截圖",
      "bgSourceUrl": "",
      "blocks": [
@@ -194,7 +194,7 @@ window.SITE_DATA = {
        ],
        "items": [
         {
-         "image": "images/fq-hunger.jpg",
+         "image": "images/fmx1wh6t0xuu.jpg",
          "label": "絕食運動",
          "desc": "",
          "source": "《前廣西省政府衛士大隊隊員通訊錄》（1996）頁6–7〈流浪居住富國島生活照片〉，黃家家藏"
@@ -223,7 +223,7 @@ window.SITE_DATA = {
      "thumb": "",
      "bg": "images/bk-ship-dock.jpg",
      "bgType": "image",
-     "bgCaption": "搭載留越國軍船艦進港靠岸情形",
+     "bgCaption": "搭載留越國軍船艦進高雄港靠岸情形",
      "bgSource": "黃翔瑜編，《富國島留越國軍史料彙編（一）入越交涉》，國史館，卷首老照片",
      "bgSourceUrl": "",
      "blocks": [
@@ -269,10 +269,10 @@ window.SITE_DATA = {
       }
      ]
     }
-   ]
+   ],
+   "id": "chapter-1"
   },
   {
-   "id": "chapter-2",
    "kind": "chapter",
    "navLabel": "02",
    "status": "open",
@@ -287,9 +287,9 @@ window.SITE_DATA = {
      "label": "01",
      "hideTitle": false,
      "thumb": "",
-     "bg": "images/genealogy-cover.jpg",
-     "bgType": "image",
-     "bgCaption": "《廣西岑溪福隆黃氏族譜》封面",
+     "bg": "images/fmx1xgxtz18e.mp4",
+     "bgType": "video",
+     "bgCaption": "",
      "bgSource": "黃家家藏",
      "bgSourceUrl": "",
      "blocks": [
@@ -301,9 +301,9 @@ window.SITE_DATA = {
        ],
        "items": [
         {
-         "image": "images/genealogy-tree.jpg",
+         "image": "images/fmx1wijczcad.png",
          "label": "族譜內頁",
-         "desc": "1990年編成，爺爺的名字旁註記著臺灣。",
+         "desc": "",
          "source": "黃家家藏"
         },
         {
@@ -343,7 +343,7 @@ window.SITE_DATA = {
      "label": "02",
      "hideTitle": false,
      "thumb": "",
-     "bg": "images/roster-cover.jpg",
+     "bg": "images/fmx1wj6ud7eh.png",
      "bgType": "image",
      "bgCaption": "《前廣西省政府衛士大隊隊員通訊錄》封面",
      "bgSource": "《前廣西省政府衛士大隊隊員通訊錄》（1996），黃家家藏",
@@ -365,7 +365,7 @@ window.SITE_DATA = {
         {
          "image": "images/roster-preface.jpg",
          "label": "通訊錄序言",
-         "desc": "序言記下了衛士大隊從桂林南撤的路線。",
+         "desc": "",
          "source": "《前廣西省政府衛士大隊隊員通訊錄》（1996），黃家家藏"
         }
        ]
@@ -378,7 +378,7 @@ window.SITE_DATA = {
      "label": "03",
      "hideTitle": false,
      "thumb": "",
-     "bg": "images/roster-fuguo-1.jpg",
+     "bg": "images/fmx1wjxkhjk4.jpg",
      "bgType": "image",
      "bgCaption": "通訊錄頁6〈流浪居住富國島生活照片〉",
      "bgSource": "《前廣西省政府衛士大隊隊員通訊錄》（1996），黃家家藏",
@@ -394,7 +394,7 @@ window.SITE_DATA = {
         {
          "image": "images/map-entry.jpg",
          "label": "國軍各股部隊入越路線圖",
-         "desc": "富國島旁標著「留越國軍第一二管訓處」。圖上沒有標出陽東與吤哆。",
+         "desc": "",
          "source": "黃翔瑜編，《富國島留越國軍史料彙編（一）入越交涉》，國史館，頁425"
         }
        ]
@@ -416,7 +416,7 @@ window.SITE_DATA = {
      "thumb": "",
      "bg": "images/bk-train.jpg",
      "bgType": "image",
-     "bgCaption": "留越國軍編撥後，搭火車分往各駐地。",
+     "bgCaption": "",
      "bgSource": "黃翔瑜編，《富國島留越國軍史料彙編（一）入越交涉》，國史館，卷首老照片",
      "bgSourceUrl": "",
      "blocks": [
@@ -436,7 +436,7 @@ window.SITE_DATA = {
         {
          "image": "images/medal-license.jpg",
          "label": "陸軍獎章執照",
-         "desc": "1961年9月，署名有國防部長俞大維。",
+         "desc": "陸軍獎章執照",
          "source": "黃家家藏"
         },
         {
@@ -467,7 +467,7 @@ window.SITE_DATA = {
      "label": "05",
      "hideTitle": false,
      "thumb": "",
-     "bg": "images/family-group.jpg",
+     "bg": "images/fmx1xz1uf3ct.png",
      "bgType": "image",
      "bgCaption": "家族合照",
      "bgSource": "黃家家藏",
@@ -488,15 +488,9 @@ window.SITE_DATA = {
          "source": "黃家家藏"
         },
         {
-         "image": "images/family-group.jpg",
-         "label": "家族合照",
-         "desc": "",
-         "source": "黃家家藏"
-        },
-        {
          "image": "images/supply-card.jpg",
          "label": "軍眷補給證",
-         "desc": "爸爸黃良政的眷屬補給證。證號已遮蔽。",
+         "desc": "眷屬補給證",
          "source": "黃家家藏"
         }
        ]
@@ -515,7 +509,7 @@ window.SITE_DATA = {
          "source": "黃家家藏"
         },
         {
-         "image": "images/vetcard-front.jpg",
+         "image": "images/fmx1wr9rig06.png",
          "label": "榮譽國民證",
          "desc": "證號已遮蔽。",
          "source": "黃家家藏"
@@ -524,10 +518,10 @@ window.SITE_DATA = {
       }
      ]
     }
-   ]
+   ],
+   "id": "chapter-2"
   },
   {
-   "id": "chapter-3",
    "kind": "chapter",
    "navLabel": "03",
    "status": "open",
@@ -542,9 +536,9 @@ window.SITE_DATA = {
      "label": "",
      "hideTitle": false,
      "thumb": "",
-     "bg": "images/portrait-later.jpg",
+     "bg": "images/fmx1xgjnuris.png",
      "bgType": "image",
-     "bgCaption": "爺爺的照片",
+     "bgCaption": "",
      "bgSource": "黃家家藏",
      "bgSourceUrl": "",
      "blocks": [
@@ -572,10 +566,10 @@ window.SITE_DATA = {
       }
      ]
     }
-   ]
+   ],
+   "id": "chapter-3"
   },
   {
-   "id": "chapter-4",
    "kind": "chapter",
    "navLabel": "04",
    "status": "open",
@@ -590,9 +584,9 @@ window.SITE_DATA = {
      "label": "01",
      "hideTitle": false,
      "thumb": "",
-     "bg": "images/hand-letter.jpg",
+     "bg": "images/fmx1x66ttgkq.jpg",
      "bgType": "image",
-     "bgCaption": "爺爺寫給良木的信，年份不詳。",
+     "bgCaption": "",
      "bgSource": "黃家家藏",
      "bgSourceUrl": "",
      "blocks": [
@@ -616,10 +610,16 @@ window.SITE_DATA = {
          "source": "黃家家藏"
         },
         {
-         "image": "images/genealogy-tree.jpg",
+         "image": "images/fmx1wscll0ha.jpg",
          "label": "族譜配偶欄的修改處",
          "desc": "原本印著楊鳳嬌，後來被人用筆改成張月嬌。",
          "source": "黃家家藏"
+        },
+        {
+         "image": "images/fmx1wty71lr8.jpg",
+         "source": "",
+         "desc": "",
+         "label": ""
         }
        ]
       },
@@ -659,7 +659,7 @@ window.SITE_DATA = {
     },
     {
      "id": "ch4-s2",
-     "title": "名字留在了兩個地方",
+     "title": "原鄉",
      "label": "02",
      "hideTitle": false,
      "thumb": "",
@@ -719,17 +719,17 @@ window.SITE_DATA = {
       }
      ]
     }
-   ]
+   ],
+   "id": "chapter-4"
   },
   {
-   "id": "chapter-5",
    "kind": "chapter",
    "navLabel": "05",
    "status": "open",
    "heroEn": "Chapter 5",
    "heroZh": "同一條路上的人",
    "heroSub": "",
-   "index": "sections",
+   "index": "none",
    "sections": [
     {
      "id": "ch5-intro",
@@ -737,9 +737,9 @@ window.SITE_DATA = {
      "label": "00",
      "hideTitle": true,
      "thumb": "",
-     "bg": "images/v-notices.jpg",
+     "bg": "images/fmx1wyyngsck.png",
      "bgType": "image",
-     "bgCaption": "貼滿紙張的茅屋。",
+     "bgCaption": "",
      "bgSource": "搶救遷臺歷史記憶庫〈【人物故事】陶如朗｜我在富國島的日子〉影片截圖；影片標示照片來源：國發會檔案局",
      "bgSourceUrl": "",
      "blocks": [
@@ -748,155 +748,48 @@ window.SITE_DATA = {
        "paras": [
         "爺爺留下的文件，大多記著他在臺灣的事。至於在越南的那幾年，家人只聽他說過幾段往事。我循著家人記得的事，去讀其他人的訪談，也想知道，當年和爺爺一起在富國島等船的人，渡海以後，各自過著怎樣的日子。"
        ]
-      }
-     ]
-    },
-    {
-     "id": "ch5-s2",
-     "title": "陶如朗",
-     "label": "01",
-     "hideTitle": false,
-     "thumb": "",
-     "bg": "images/bk-arrive.jpg",
-     "bgType": "image",
-     "bgCaption": "運輸艦上之富臺軍民抵達高雄港碼頭情形",
-     "bgSource": "黃翔瑜編，《富國島留越國軍史料彙編（一）入越交涉》，國史館，卷首老照片",
-     "bgSourceUrl": "",
-     "blocks": [
+      },
       {
-       "type": "text",
-       "paras": [
-        "陶如朗生於安徽合肥，十六歲從軍。撤退時，他原要跟著部隊趕到欽州搭船，走到半途，才得知欽州已經失守。他只好轉進十萬大山，最後在鎮南關放下武器，進入越南。",
-        "說起富國島，陶如朗記得島上缺水、缺藥，也記得那裡少有政治鬥爭，只要肯做，日子就過得下去。1953年來臺時，他二十二歲，先到斗六，後來調往空降部隊。有一回夜間跳傘受了傷，他改任軍訓教官，因為妻子的娘家在苗栗，便選了苗栗的學校。",
-        "兩岸開放探親後，陶如朗回到合肥，母親還在。到了八十歲，他又自學用電腦打字。富國島上的那些日子，他一個字一個字打了下來，寫成一萬五千多字的〈我在富國島的日子〉。"
-       ]
-      }
-     ]
-    },
-    {
-     "id": "ch5-s3",
-     "title": "石鑑輝",
-     "label": "02",
-     "hideTitle": false,
-     "thumb": "",
-     "bg": "images/bk-dock-meal.jpg",
-     "bgType": "image",
-     "bgCaption": "留越國軍於碼頭用餐即景",
-     "bgSource": "黃翔瑜編，《富國島留越國軍史料彙編（一）入越交涉》，國史館，卷首老照片",
-     "bgSourceUrl": "",
-     "blocks": [
-      {
-       "type": "split",
-       "side": "left",
-       "paras": [
-        "1949年，石鑑輝在柳州擔任軍械參謀，從水口關撤入越南時，妻子和女兒還在海南島海口。到了臺灣，他託香港的同學打聽家人的下落。直到1958年才有消息傳回來，妻子已經自盡，替他打聽的同學也遭槍殺。1960年，石鑑輝在臺灣再婚，當年留在海口的女兒直到2004年才來臺探望他。"
-       ],
+       "type": "people",
        "items": [
         {
-         "image": "images/vet-shi.jpg",
-         "label": "石鑑輝口述訪談錄篇首",
-         "desc": "書中圖說：2004年8月14日長女石燕（左1）自廣東佛山來臺探望，攝於臺北廣西同鄉會。",
-         "source": "黃翔瑜，《留越軍民訪談錄（一）》，國史館，2007"
-        }
-       ]
-      },
-      {
-       "type": "text",
-       "paras": [
-        "石鑑輝在訪談裡談到自己這一路的軍旅經歷。他說，桂系出身的軍官到了臺灣，升遷處處受限。"
-       ]
-      }
-     ]
-    },
-    {
-     "id": "ch5-s4",
-     "title": "殷次喬",
-     "label": "03",
-     "hideTitle": false,
-     "thumb": "",
-     "bg": "images/v-class.jpg",
-     "bgType": "image",
-     "bgCaption": "樹下坐滿了人。",
-     "bgSource": "搶救遷臺歷史記憶庫〈【人物故事】陶如朗｜我在富國島的日子〉影片截圖",
-     "bgSourceUrl": "",
-     "blocks": [
-      {
-       "type": "text",
-       "paras": [
-        "十五歲那年，殷次喬為了逃婚，獨自離開湖南岳陽。為了吃飽，他報考無線電訓練班，就這樣入了伍。他記得，在越北蒙陽，打一劑防疫針可以領一筒米，有一天他打了兩針。",
-        "到了富國島，殷次喬考進學生隊。1953年來臺，分發到哪裡，又要看一場考試的結果。他通過考試，進了防空學校，後來在防砲部隊升到上校。說起當年一起來臺的人，他直言，許多留越官兵始終沒有得到應有的照顧。",
-        "爺爺是否參加過那場考試，沒有留下紀錄。他從二等兵做起，直到以士官長退伍。兩人的軍旅際遇不同，說起家來，用的字眼倒很接近。殷次喬說，湖南是第一故鄉，臺灣是第二故鄉。"
-       ]
-      }
-     ]
-    },
-    {
-     "id": "ch5-s5",
-     "title": "陳麾東",
-     "label": "04",
-     "hideTitle": false,
-     "thumb": "",
-     "bg": "images/bk-boys.jpg",
-     "bgType": "image",
-     "bgCaption": "陸軍副總司令羅奇慰問留越國軍少年兵",
-     "bgSource": "黃翔瑜編，《富國島留越國軍史料彙編（一）入越交涉》，國史館，卷首老照片",
-     "bgSourceUrl": "",
-     "blocks": [
-      {
-       "type": "text",
-       "paras": [
-        "十二歲那年，陳麾東在柳州與父親分開，此後再也沒有見過父親。隔月，他以幼年兵身分隨兵團司令部進入越南。到了富國島，他進了華僑辦的補習班，這個班後來併入豫衡聯中。"
-       ]
-      },
-      {
-       "type": "split",
-       "side": "right",
-       "paras": [
-        "來到臺灣後，陳麾東讀了測量學校，退伍後進入榮工處，參與北迴鐵路的工程管理。晚年，他為了替富台人士留下口述紀錄，四處奔走。"
-       ],
-       "items": [
+         "image": "images/portrait-tao.png",
+         "name": "陶如朗",
+         "text": "陶如朗生於安徽合肥，十六歲從軍。撤退時，他原要跟著部隊趕到欽州搭船，走到半途，才得知欽州已經失守。他只好轉進十萬大山，最後在鎮南關放下武器，進入越南。說起富國島，陶如朗記得島上缺水、缺藥，也記得那裡少有政治鬥爭，只要肯做，日子就過得下去。1953年來臺時，他二十二歲，先到斗六，後來調往空降部隊。有一回夜間跳傘受了傷，他改任軍訓教官，因為妻子的娘家在苗栗，便選了苗栗的學校。兩岸開放探親後，陶如朗回到合肥，母親還在。到了八十歲，他又自學用電腦打字。富國島上的那些日子，他一個字一個字打了下來，寫成一萬五千多字的〈我在富國島的日子〉。",
+         "quote": ""
+        },
         {
-         "image": "images/vet-chen.jpg",
-         "label": "陳麾東口述訪談錄篇首",
-         "desc": "書中圖說：2006年4月9日攝於國史館大門前。",
-         "source": "黃翔瑜，《留越軍民訪談錄（一）》，國史館，2007"
+         "image": "images/portrait-shi.png",
+         "name": "石鑑輝",
+         "text": "1949年，石鑑輝在柳州擔任軍械參謀，從水口關撤入越南時，妻子和女兒還在海南島海口。到了臺灣，他託香港的同學打聽家人的下落。直到1958年才有消息傳回來，妻子已經自盡，替他打聽的同學也遭槍殺。1960年，石鑑輝在臺灣再婚，當年留在海口的女兒直到2004年才來臺探望他。石鑑輝在訪談裡談到自己這一路的軍旅經歷。他說，桂系出身的軍官到了臺灣，升遷處處受限。",
+         "quote": ""
+        },
+        {
+         "image": "images/portrait-tao.png",
+         "name": "殷次喬",
+         "text": "十五歲那年，殷次喬為了逃婚，獨自離開湖南岳陽。為了吃飽，他報考無線電訓練班，就這樣入了伍。他記得，在越北蒙陽，打一劑防疫針可以領一筒米，有一天他打了兩針。到了富國島，殷次喬考進學生隊。1953年來臺，分發到哪裡，又要看一場考試的結果。他通過考試，進了防空學校，後來在防砲部隊升到上校。說起當年一起來臺的人，他直言，許多留越官兵始終沒有得到應有的照顧。爺爺是否參加過那場考試，沒有留下紀錄。他從二等兵做起，直到以士官長退伍。兩人的軍旅際遇不同，說起家來，用的字眼倒很接近。殷次喬說，湖南是第一故鄉，臺灣是第二故鄉。",
+         "quote": ""
+        },
+        {
+         "image": "images/portrait-tao.png",
+         "name": "陳麾東",
+         "text": "十二歲那年，陳麾東在柳州與父親分開，此後再也沒有見過父親。隔月，他以幼年兵身分隨兵團司令部進入越南。到了富國島，他進了華僑辦的補習班，這個班後來併入豫衡聯中。來到臺灣後，陳麾東讀了測量學校，退伍後進入榮工處，參與北迴鐵路的工程管理。晚年，他為了替富台人士留下口述紀錄，四處奔走。",
+         "quote": ""
+        },
+        {
+         "image": "images/portrait-tao.png",
+         "name": "黃運球",
+         "text": "在越北宮門，黃運球替法軍做文書。營區私設的電台被查獲時，他趕回蒙陽報信，電台才得以及時撤走。他也把自己省下的米煮成稀飯，送給躲在山上等船的老弱婦孺，前後幫助三批、一百多人離開。來臺後，黃運球一直從事政戰工作。他說，因為並非政工幹校本科出身，他在上校的位置一停就是十幾年。晚年回到大陸探望兄弟姊妹，他在〈八十抒懷〉裡寫下這兩句詩。",
+         "quote": "生逢國難兼家難，身寄他鄉念故鄉。"
         }
-       ]
-      }
-     ]
-    },
-    {
-     "id": "ch5-s6",
-     "title": "黃運球",
-     "label": "05",
-     "hideTitle": false,
-     "thumb": "",
-     "bg": "images/fq-birthday.jpg",
-     "bgType": "image",
-     "bgCaption": "慶祝總統華誕",
-     "bgSource": "《前廣西省政府衛士大隊隊員通訊錄》（1996）頁6–7〈流浪居住富國島生活照片〉，黃家家藏",
-     "bgSourceUrl": "",
-     "blocks": [
-      {
-       "type": "text",
-       "paras": [
-        "在越北宮門，黃運球替法軍做文書。營區私設的電台被查獲時，他趕回蒙陽報信，電台才得以及時撤走。他也把自己省下的米煮成稀飯，送給躲在山上等船的老弱婦孺，前後幫助三批、一百多人離開。",
-        "來臺後，黃運球一直從事政戰工作。他說，因為並非政工幹校本科出身，他在上校的位置一停就是十幾年。晚年回到大陸探望兄弟姊妹，他在〈八十抒懷〉裡寫下這兩句詩。"
-       ]
-      },
-      {
-       "type": "text",
-       "quote": true,
-       "paras": [
-        "生逢國難兼家難，身寄他鄉念故鄉。"
        ]
       }
      ]
     }
-   ]
+   ],
+   "id": "chapter-5"
   },
   {
-   "id": "chapter-6",
    "kind": "chapter",
    "navLabel": "06",
    "status": "open",
@@ -911,10 +804,10 @@ window.SITE_DATA = {
      "label": "",
      "hideTitle": false,
      "thumb": "",
-     "bg": "images/id-photo.jpg",
+     "bg": "images/fmx1xf0bmd8u.jpg",
      "bgType": "image",
-     "bgCaption": "爺爺的證件照",
-     "bgSource": "黃家家藏",
+     "bgCaption": "富國島紀念碑",
+     "bgSource": "",
      "bgSourceUrl": "",
      "blocks": [
       {
@@ -948,7 +841,8 @@ window.SITE_DATA = {
       }
      ]
     }
-   ]
+   ],
+   "id": "chapter-6"
   }
  ],
  "extras": [
@@ -957,21 +851,404 @@ window.SITE_DATA = {
    "navLabel": "年表",
    "title": "雙軌大事年表",
    "image": "",
-   "body": ""
+   "body": "",
+   "timeline": {
+    "sub": "從廣西容縣，經越南、富國島，到臺灣",
+    "left": "時代背景",
+    "right": "黃循飛",
+    "srcTitle": "年表資料來源",
+    "chapters": [
+     {
+      "title": "一、廣西：從容縣到南寧（1926–1949）",
+      "rows": [
+       {
+        "year": "1926／1931",
+        "note": "證件記載／家人記得",
+        "left": [],
+        "right": [
+         {
+          "when": "",
+          "title": "生於廣西容縣",
+          "body": "出生在容縣楊村鎮六福村的碗廠。證件上記作1926年，家人記得的卻是1931年；據爸爸轉述，來臺重報戶籍時多報了5歲。"
+         }
+        ]
+       },
+       {
+        "year": "1940年代",
+        "note": "入隊年份待考",
+        "left": [],
+        "right": [
+         {
+          "when": "",
+          "title": "加入省府衛士隊伍",
+          "body": "讀完小學，約十七歲時在老家成了婚，後來加入保衛廣西省政府的衛士隊伍。哪一年入隊，至今還沒找到紀錄。"
+         }
+        ]
+       },
+       {
+        "year": "1945–1949",
+        "note": "",
+        "left": [
+         {
+          "when": "",
+          "title": "衛士隊幾次擴編",
+          "body": "1945、1947年增補隊員；1949年擴招，在桂林集結，正式定名衛士大隊。"
+         }
+        ],
+        "right": []
+       },
+       {
+        "year": "1949",
+        "note": "10–11月",
+        "left": [
+         {
+          "when": "",
+          "title": "戰線逼近桂林",
+          "body": "10月，國軍退出湖南。11月5日，白崇禧在桂林召開軍事會議，決定讓退入廣西的華中部隊往南撤。"
+         }
+        ],
+        "right": [
+         {
+          "when": "約11月（推估）",
+          "title": "隨省府撤離桂林",
+          "body": "衛士大隊隨省政府南遷，經陽朔、荔浦，沿潯江、鬱江到南寧。"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "title": "二、撤入越南（1949–1950）",
+      "rows": [
+       {
+        "year": "1949",
+        "note": "12月",
+        "left": [
+         {
+          "when": "12月中下旬",
+          "title": "入越國軍遭法方拘留",
+          "body": "國軍在12月中下旬分幾路退入越南。法方隨即解除他們的武裝，限定住在指定的地方。"
+         }
+        ],
+        "right": [
+         {
+          "when": "12月（推定）",
+          "title": "從廣西撤入越南",
+          "body": "部隊從南寧轉往龍州，一路白天躲藏，夜裡趕路，帶的糧食也漸漸耗盡。越過水口關後，他們向法軍繳了械。"
+         }
+        ]
+       },
+       {
+        "year": "1949–1950",
+        "note": "抵達日期不明",
+        "left": [],
+        "right": [
+         {
+          "when": "",
+          "title": "被送到萊姆法郎",
+          "body": "繳械後搭船經海防，在宮門登岸，再被送進越北的萊姆法郎看管。"
+         }
+        ]
+       },
+       {
+        "year": "1950",
+        "note": "",
+        "left": [
+         {
+          "when": "3月16日起",
+          "title": "法方把國軍移往富國島",
+          "body": "3月16日，第一批1,529人被運往富國島。到8月底，留越國軍大多已集中到島上。"
+         }
+        ],
+        "right": [
+         {
+          "when": "夏天",
+          "title": "移駐富國島",
+          "body": "部隊移到越南南端的富國島，在島上伐木蓋屋。"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "title": "三、滯留富國島（1950–1953）",
+      "rows": [
+       {
+        "year": "1950–1953",
+        "note": "",
+        "left": [
+         {
+          "when": "",
+          "title": "法方遲不放人",
+          "body": "法國以拘禁國軍為籌碼，向美國爭取軍援。韓戰爆發後，中美也一度考慮讓這批國軍留在越南作戰。"
+         }
+        ],
+        "right": [
+         {
+          "when": "",
+          "title": "在富國島住了三年",
+          "body": "在島上除了操練，也游泳、捕魚，偶爾賭錢消遣。有一回贏了不少，想拿那筆錢回廣西，最後沒走成。"
+         }
+        ]
+       },
+       {
+        "year": "1951",
+        "note": "12月",
+        "left": [
+         {
+          "when": "",
+          "title": "絕食爭取來臺",
+          "body": "12月25日起，富國島與金蘭灣各營區軍民絕食，要求送往臺灣。絕食天數有3日與7天兩種記載。"
+         }
+        ],
+        "right": []
+       },
+       {
+        "year": "1952",
+        "note": "1月",
+        "left": [
+         {
+          "when": "",
+          "title": "法方轉而同意遣臺",
+          "body": "1月，堅持拘禁的法軍統帥塔西尼病逝。法國聯邦部長黎都諾隨後表示，應設法把國軍送往臺灣。"
+         }
+        ],
+        "right": []
+       }
+      ]
+     },
+     {
+      "title": "四、從富國島到臺灣（1953）",
+      "rows": [
+       {
+        "year": "1953",
+        "note": "4月",
+        "left": [
+         {
+          "when": "",
+          "title": "美法談妥遣返",
+          "body": "美國以國軍撤出緬甸作為交換條件。4月底，法方接受中華民國政府提出的遣送方案。"
+         }
+        ],
+        "right": []
+       },
+       {
+        "year": "1953",
+        "note": "月份待考",
+        "left": [],
+        "right": [
+         {
+          "when": "離開富國島之前",
+          "title": "選擇去臺灣",
+          "body": "當時可以選擇去臺灣或回大陸，爺爺和二十多位堂兄弟選了臺灣。"
+         }
+        ]
+       },
+       {
+        "year": "1953",
+        "note": "5月15日–6月28日",
+        "left": [
+         {
+          "when": "",
+          "title": "富台計畫分批接運",
+          "body": "第一批接運船5月15日從臺灣出發，最後一批6月28日抵臺，共接回30,080人。這是整體接運的時間，不是爺爺個人的抵臺日期。"
+         }
+        ],
+        "right": []
+       },
+       {
+        "year": "1953",
+        "note": "端午前後",
+        "left": [],
+        "right": [
+         {
+          "when": "",
+          "title": "從富國島登艦到高雄",
+          "body": "據《通訊錄》記載，部隊在端午前後登艦，航行七天抵達高雄。也有一說是4月登陸，或先到澎湖待過一陣子。"
+         }
+        ]
+       },
+       {
+        "year": "1953",
+        "note": "下半年",
+        "left": [],
+        "right": [
+         {
+          "when": "",
+          "title": "分發到中壢一帶",
+          "body": "抵臺幾個月後，衛士大隊解散，隊員分到各部隊。爺爺分到中壢一帶，從二等兵重新做起。"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "title": "五、駐防、成家與退伍（1958–1984）",
+      "rows": [
+       {
+        "year": "1958",
+        "note": "",
+        "left": [
+         {
+          "when": "8月23日起",
+          "title": "八二三砲戰",
+          "body": "8月23日起，共軍砲擊金門，戰火持續約44天。"
+         }
+        ],
+        "right": [
+         {
+          "when": "砲戰期間",
+          "title": "在金門挖坑道",
+          "body": "砲戰時爺爺在金門挖掘坑道。1959年4月，他在金門加入中國國民黨。"
+         }
+        ]
+       },
+       {
+        "year": "1964",
+        "note": "3月",
+        "left": [],
+        "right": [
+         {
+          "when": "",
+          "title": "在桃園結婚，家安在後龍",
+          "body": "3月15日，與張月嬌在桃園結婚。婚後阿嬤留在苗栗後龍娘家，爺爺仍隨部隊在各地輪調。"
+         }
+        ]
+       },
+       {
+        "year": "1983",
+        "note": "",
+        "left": [],
+        "right": [
+         {
+          "when": "",
+          "title": "與老家恢復聯繫",
+          "body": "這一年已收到親人在桂林拍的照片，1985年又收到家鄉親友合影。信件是託人經香港或馬來西亞轉寄。"
+         }
+        ]
+       },
+       {
+        "year": "1984",
+        "note": "9月",
+        "left": [],
+        "right": [
+         {
+          "when": "",
+          "title": "以一等士官長退伍",
+          "body": "服役後期在后里馬場照顧馬匹，9月1日退伍。之後做過粗工，再到年興紡織擔任廠區警衛。"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "title": "六、往返兩岸（1987年起）",
+      "rows": [
+       {
+        "year": "1987",
+        "note": "10–11月",
+        "left": [
+         {
+          "when": "",
+          "title": "開放赴大陸探親",
+          "body": "10月，政府宣布開放民眾赴大陸探親，11月2日起受理登記。"
+         }
+        ],
+        "right": []
+       },
+       {
+        "year": "1987年以後",
+        "note": "年月待考",
+        "left": [],
+        "right": [
+         {
+          "when": "",
+          "title": "第一次回容縣老家",
+          "body": "開放探親後不久，他先飛到香港，轉往廣州，再換大巴、小巴，最後騎半個小時的摩托車走山路回到六福村。確切的回鄉年月還不清楚。"
+         }
+        ]
+       },
+       {
+        "year": "1992–1993",
+        "note": "",
+        "left": [],
+        "right": [
+         {
+          "when": "",
+          "title": "在後龍買下房子",
+          "body": "用退休金、股票獲利和標會的錢，加上向親友借款，在苗栗後龍買下房子。"
+         }
+        ]
+       },
+       {
+        "year": "2000–2003",
+        "note": "",
+        "left": [],
+        "right": [
+         {
+          "when": "",
+          "title": "帶子女回鄉祭祖",
+          "body": "2000年大伯第一次隨爺爺回鄉，族人舞龍舞獅迎接；2003年全家陪他回廣西。"
+         }
+        ]
+       },
+       {
+        "year": "晚年",
+        "note": "",
+        "left": [],
+        "right": [
+         {
+          "when": "",
+          "title": "選擇留在臺灣",
+          "body": "爸爸問他百年之後想回廣西，還是留在臺灣，他說想留在臺灣。"
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "sources": [
+     {
+      "label": "家藏文書",
+      "text": "結婚證書、眷補證、榮譽國民證、國民黨黨員證、陸軍獎章執照、勳章、照片、宗祠來信與爺爺親筆信"
+     },
+     {
+      "label": "部隊紀錄",
+      "text": "《前廣西省政府衛士大隊隊員通訊錄》（1996），序言、富國島生活照片與潘世隆〈在越觸感〉"
+     },
+     {
+      "label": "地方文獻",
+      "text": "《容縣楊村鎮六福村志》（1998）；《廣西岑溪福隆黃氏族譜》（1990）"
+     },
+     {
+      "label": "研究論文",
+      "text": "黃翔瑜，〈滯越軍民之接運來臺（1949–1953）〉，《國史館學術集刊》第11期（2007），DOI：10.7058/BAH.200703.0143"
+     },
+     {
+      "label": "史料彙編",
+      "text": "《富國島留越國軍史料彙編（一）》大事記（國史館）"
+     },
+     {
+      "label": "口述訪談",
+      "text": "黃良政、黃良平口述訪談（2026）"
+     },
+     {
+      "label": "法規與制度",
+      "text": "陸海空軍勛賞條例（忠勤勳章），《總統府公報》第348號 https://www.president.gov.tw/Portals/0/Bulletins/paper/pdf/348-1.pdf\n民法第982條修正前的儀式婚規定，法務部說明 https://www.phc.moj.gov.tw/292419/292483/292488/663001\n榮民證與榮民就醫照顧，中央社 https://cna.com.tw/news/aipl/202609290147.aspx"
+     },
+     {
+      "label": "一般史實",
+      "text": "八二三砲戰：聯合報 https://udn.com/news/story/7327/9330121 ；公視新聞 https://news.pts.org.tw/article/652852\n開放大陸探親：遠見雜誌 https://www.gvm.com.tw/article/610 ；NOWnews https://www.nownews.com/news/2636925"
+     }
+    ]
+   }
   },
   {
    "id": "references",
    "navLabel": "參考資料",
    "title": "參考資料",
    "image": "",
-   "body": "黃翔瑜編，《富國島留越國軍史料彙編》，國史館。\n黃翔瑜，《留越軍民訪談錄（一）》，國史館，2007年。\n黃翔瑜，〈滯越軍民之接運來臺（1949–1953）〉，《國史館學術集刊》第11卷，2007年。\n李易達，《國軍留越始末（1949～1953）》，國立中興大學歷史學系碩士論文，2018年。\n管瑞平，中央社報導，2021年4月25日。\n《前廣西省政府衛士大隊隊員通訊錄》，1996年。\n《廣西岑溪福隆黃氏族譜》、《容縣楊村鎮六福村志》。\n黃良政、黃良平口述訪談，2026年。家藏證件、書信與照片。"
-  },
-  {
-   "id": "thanks",
-   "navLabel": "致謝",
-   "title": "致謝",
-   "image": "",
-   "body": "謝謝爸爸黃良政、大伯黃良平，以及所有願意翻出舊照片、坐下來說一段往事的家人。"
+   "body": "黃翔瑜編，《富國島留越國軍史料彙編》，國史館。\n黃翔瑜，《留越軍民訪談錄（一）》，國史館，2007年。\n黃翔瑜，〈滯越軍民之接運來臺（1949–1953）〉，《國史館學術集刊》第11卷，2007年。\n李易達，《國軍留越始末（1949～1953）》，國立中興大學歷史學系碩士論文，2018年。\n管瑞平，中央社報導，2021年4月25日。\n《前廣西省政府衛士大隊隊員通訊錄》，1996年。\n《廣西岑溪福隆黃氏族譜》、《容縣楊村鎮六福村志》。\n黃良政、黃良平口述訪談，2026年。家藏證件、書信與照片。\n背景音樂：'A Kind Of Hope' by Scott Buckley - released under CC-BY 4.0. www.scottbuckley.com.au"
   }
  ]
 };

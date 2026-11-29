@@ -27,6 +27,8 @@
     footBig: '［Site Name］', footZh: '［網站中文名稱］', newsTitle: '［訂閱區標題］', newsText: '［訂閱說明文字］',
     copyright: '［版權文字］', contact: '［聯絡資訊］', updated: '［最後更新日期］', linkLabel: '［連結名稱］',
     pageTitle: '［頁面標題］', pageBody: '［待填內文］', pageImg: '［放入圖片，可留空］',
+    ppImg: '［放入人物意象圖］', ppName: '［人物姓名］', ppText: '［這個人的生平］', ppQuote: '［引文，可留空］',
+    tlSub: '［副標，可留空］', tlWhen: '［時間，可留空］', tlTitle: '［事件標題］', tlBody: '［事件說明］', tlNote: '［年份補充，可留空］', tlSrc: '［資料來源標題］',
   };
   App.PH = PH;
 
@@ -70,7 +72,7 @@
   const addBtn = (list, kind, label) => (isEdit() ? `<button type="button" class="ed-add" data-act="add" data-list="${list}" data-kind="${kind}">＋ ${esc(label)}</button>` : '');
 
   /* ---------- 空白資料 ---------- */
-  const BLOCK_NAMES = { text: '文字段落', slides: '全幅圖片輪播', split: '左右分欄（文字＋圖片）', years: '年份分欄', videos: '四格影片', cards: '卡片列', triple: '三欄圖片' };
+  const BLOCK_NAMES = { text: '文字段落', slides: '全幅圖片輪播', split: '左右分欄（文字＋圖片）', years: '年份分欄', videos: '四格影片', cards: '卡片列', triple: '三欄圖片', people: '人物介紹' };
   App.BLOCK_NAMES = BLOCK_NAMES;
   const blank = {
     para: () => '',
@@ -81,6 +83,8 @@
     card: () => ({ image: '', source: '', year: '', unit: '', text: '' }),
     col: () => ({ image: '', title: '', text: '', caption: '' }),
     link: () => ({ label: '', url: '' }),
+    person: () => ({ image: '', name: '', text: '', quote: '' }),
+    people: () => ({ type: 'people', items: [blank.person(), blank.person()] }),
     text: () => ({ type: 'text', paras: ['', ''] }),
     slides: () => ({ type: 'slides', items: [blank.slideItem(), blank.slideItem(), blank.slideItem()] }),
     split: () => ({ type: 'split', side: 'left', paras: [''], items: [blank.splitItem(), blank.splitItem(), blank.splitItem()] }),
@@ -96,7 +100,7 @@
 
   function normalize(d) {
     d.siteId = d.siteId || 'story';
-    d.site = Object.assign({ brand: '', footBig: '', footZh: '', newsTitle: '', newsText: '', newsShow: true, footShow: true, formUrl: '', copyright: '', contact: '', updated: '', links: [], audio: '', ui: {} }, d.site || {});
+    d.site = Object.assign({ brand: '', footBig: '', footZh: '', newsTitle: '', newsText: '', newsShow: true, footShow: true, formUrl: '', copyright: '', contact: '', updated: '', links: [], audio: '', audioCredit: '', ui: {} }, d.site || {});
     d.site.ui = Object.assign({}, d.site.ui || {});
     d.pages = (d.pages || []).map(p => {
       p = Object.assign({ kind: 'chapter', navLabel: '', status: 'open', heroEn: '', heroZh: '', heroSub: '', index: '', sections: [] }, p);
@@ -168,7 +172,14 @@
   function renderAudio() {
     const a = App.data.site.audio, el = $('#audio');
     if (!a) { el.innerHTML = ''; return; }
-    if (!el.querySelector('audio')) el.innerHTML = `<audio src="${esc(App.resolve(a))}" loop preload="none"></audio><button class="audio-btn" type="button" data-act="audio" aria-pressed="false" aria-label="${esc(ui('sound'))}">${ICON.soundOff}</button>`;
+    const src = App.resolve(a), cur = el.querySelector('audio');
+    if (cur && cur.dataset.ref === a) return;
+    const credit = App.data.site.audioCredit || '';
+    el.hidden = false;
+    el.innerHTML = `<audio src="${esc(src)}" data-ref="${esc(a)}" loop preload="metadata"></audio><button class="audio-btn" type="button" data-act="audio" aria-pressed="false" aria-label="${esc(ui('sound'))}${credit ? '：' + esc(credit) : ''}"${credit ? ` title="${esc(credit)}"` : ''}>${ICON.soundOff}</button>`;
+    const au = el.querySelector('audio'); au.volume = .7;
+    // 找不到聲音檔時，不顯示按鈕
+    au.addEventListener('error', () => { if (!isEdit()) el.hidden = true; });
   }
   const curPage = () => App.data.pages.find(p => p.id === App.route.id);
 
@@ -190,8 +201,8 @@
         return `<div class="split side-${b.side === 'right' ? 'right' : 'left'}">
           <div class="split-text"><div>${isEdit() ? `<button type="button" class="ed-add" data-act="flip" data-path="${bp}.side">左右對調</button>` : ''}${paras(`${bp}.paras`, b.paras)}</div></div>
           <div class="split-slides">${items(b.items, (it, ip, i) => `<i class="mk"${i ? ' data-fx="slide"' : ''}></i>
-            <div class="slide"${i ? ' style="opacity:0;pointer-events:none"' : ''}><div class="sfig slot">${media(`${ip}.image`, 'fig')}${isEdit() ? `<div class="hover-cap">${txt(`${ip}.source`, 'src')}</div>` : ''}</div>${it.desc || isEdit() || !it.label ? `<div class="sdesc">${txt(`${ip}.desc`, 'desc', { multi: true })}</div>` : ''}${it.source && !isEdit() ? `<div class="ssrc">${esc(ui('srcLabel'))}${esc(it.source)}</div>` : ''}${ctl(`${bp}.items`, i, '圖片 ' + (i + 1))}</div>
-            <div class="slide-lab"><span class="lab">${txt(`${ip}.label`, 'label', { multi: true })}</span></div>`)}
+            <div class="slide"${i ? ' style="opacity:0;pointer-events:none"' : ''}><div class="sfig slot">${media(`${ip}.image`, 'fig')}${isEdit() ? `<div class="hover-cap">${txt(`${ip}.source`, 'src')}</div>` : ''}</div>${it.desc || isEdit() ? `<div class="sdesc">${txt(`${ip}.desc`, 'desc', { multi: true })}</div>` : ''}${it.source && !isEdit() ? `<div class="ssrc">${esc(ui('srcLabel'))}${esc(it.source)}</div>` : ''}${ctl(`${bp}.items`, i, '圖片 ' + (i + 1))}</div>
+            <div class="slide-lab">${it.label || isEdit() ? `<span class="lab">${txt(`${ip}.label`, 'label', { multi: true })}</span>` : ''}</div>`)}
             ${addBtn(`${bp}.items`, 'splitItem', '新增圖片')}</div></div>`;
       case 'years':
         return `<div class="split years">
@@ -202,6 +213,10 @@
           <button class="vsound" type="button" data-act="vsound" aria-pressed="false" aria-label="${esc(ui('sound'))}">${ICON.soundOff}</button></div></div></div>`;
       case 'cards':
         return `<div class="pin p-cards" data-fx="cards"><div class="pin-in"><div class="cards">${items(b.items, (it, ip, i) => `<div class="card">${ctl(`${bp}.items`, i, '卡片 ' + (i + 1))}<div class="cimg slot">${media(`${ip}.image`, 'cardImg')}${it.source || isEdit() ? `<div class="hover-cap">${txt(`${ip}.source`, 'src')}</div>` : ''}</div><div class="cyear"><b>${txt(`${ip}.year`, 'year')}</b><span>${txt(`${ip}.unit`, 'unit')}</span></div><div class="ctext">${txt(`${ip}.text`, 'cardText', { multi: true })}</div></div>`)}</div>${addBtn(`${bp}.items`, 'card', '新增卡片')}</div></div>`;
+      case 'people':
+        return `<div class="people">${items(b.items, (it, ip, i) => `<article class="person">${ctl(`${bp}.items`, i, '人物 ' + (i + 1))}<div class="pp-img slot">${media(`${ip}.image`, 'ppImg', { alt: it.name ? it.name + '意象圖' : '' })}</div>
+          <div class="pp-body"><h3 class="pp-name">${txt(`${ip}.name`, 'ppName')}</h3><p class="pp-text">${txt(`${ip}.text`, 'ppText', { multi: true })}</p>${it.quote || isEdit() ? `<p class="pp-quote">${txt(`${ip}.quote`, 'ppQuote', { multi: true, optional: true })}</p>` : ''}</div></article>`)}
+          ${addBtn(`${bp}.items`, 'person', '新增人物')}</div>`;
       case 'triple':
         return `<div class="pin p-triple" data-fx="triple"><div class="pin-in"><div class="triple">${items(b.items, (it, ip, i) => `<div class="tcol"><div class="tbg slot">${media(`${ip}.image`, 'colImg')}</div><h3 class="ttitle">${txt(`${ip}.title`, 'colTitle')}</h3><div class="tover"><div class="tcap fig-caption">${txt(`${ip}.caption`, 'colCap')}</div><div class="ttext">${txt(`${ip}.text`, 'colText', { multi: true })}</div></div>${ctl(`${bp}.items`, i, '欄 ' + (i + 1))}</div>`)}</div></div></div>`;
     }
@@ -267,9 +282,32 @@
       ${!isEdit() && s.footBig && !s.links.some(l => l.label) ? '' : `<div class="foot-links">`}${!isEdit() && s.footBig && !s.links.some(l => l.label) ? '' : s.links.length ? s.links.map(l => `<a href="${esc(l.url || '#')}"${/^https?:/.test(l.url || '') ? ' target="_blank" rel="noopener"' : ''}>${esc(l.label) || `<span class="ph-t">${PH.linkLabel}</span>`}</a>`).join('') : `<span class="ph-t">${PH.linkLabel}</span>`}${!isEdit() && s.footBig && !s.links.some(l => l.label) ? '' : '</div>'}
       <div class="foot-row${!isEdit() && s.footBig && !s.links.some(l => l.label) ? ' no-links' : ''}">${['copyright', 'contact', 'updated'].map(k => { const filled = s.copyright || s.contact || s.updated; return !isEdit() && filled && !s[k] ? '' : `<span>${txt('site.' + k, k)}</span>`; }).join('')}</div></footer>`;
   }
+  /* 網址變成可以點的連結（只在訪客畫面） */
+  const linkify = s => esc(s).replace(/https?:\/\/[^\s，。；、）]+/g, u => `<a href="${u}" target="_blank" rel="noopener">${u}</a>`);
+  /* 雙軌年表：左欄時代背景、右欄個人經歷，中間是年份 */
+  function renderTimeline(t, tp) {
+    const tag = side => esc(side === 'l' ? t.left : t.right);
+    const ev = (e, ep, side) => `<div class="tl-ev ev-${side}"><span class="tl-tag">${tag(side)}</span>${e.when || isEdit() ? `<div class="tl-when">${txt(`${ep}.when`, 'tlWhen', { optional: true })}</div>` : ''}<h3 class="tl-title">${txt(`${ep}.title`, 'tlTitle')}</h3><p class="tl-body">${txt(`${ep}.body`, 'tlBody', { multi: true })}</p></div>`;
+    const heads = `<div class="tl-heads" aria-hidden="true"><span class="h-l">${tag('l')}</span><span class="h-m"></span><span class="h-r">${tag('r')}</span></div>`;
+    const chs = (t.chapters || []).map((c, ci) => {
+      const cp = `${tp}.chapters.${ci}`;
+      const rows = (c.rows || []).map((r, ri) => {
+        const rp = `${cp}.rows.${ri}`, L = r.left || [], R = r.right || [];
+        return `<div class="tl-row${L.length ? ' has-l' : ''}${R.length ? ' has-r' : ''}">
+          <div class="tl-side tl-l">${L.map((e, k) => ev(e, `${rp}.left.${k}`, 'l')).join('')}</div>
+          <div class="tl-axis"><i class="tl-dot"></i><div class="tl-year">${txt(`${rp}.year`, 'year')}</div>${r.note || isEdit() ? `<div class="tl-note">${txt(`${rp}.note`, 'tlNote', { optional: true })}</div>` : ''}</div>
+          <div class="tl-side tl-r">${R.map((e, k) => ev(e, `${rp}.right.${k}`, 'r')).join('')}</div></div>`;
+      }).join('');
+      return `<section class="tl-ch"><h2 class="tl-ch-t"><span>${txt(`${cp}.title`, 'secTitle')}</span></h2>${heads}${rows}</section>`;
+    }).join('');
+    const src = (t.sources || []).length ? `<div class="tl-src"><h2>${txt(`${tp}.srcTitle`, 'tlSrc')}</h2><ul>${t.sources.map((s, i) => `<li><b>${txt(`${tp}.sources.${i}.label`, 'label')}</b>${isEdit() ? txt(`${tp}.sources.${i}.text`, 'para', { multi: true }) : `<span class="pre">${linkify(s.text)}</span>`}</li>`).join('')}</ul></div>` : '';
+    return `<div class="tl">${chs}</div>${src}`;
+  }
   function renderExtra(x) {
-    const xi = App.data.extras.indexOf(x), xp = `extras.${xi}`;
-    return `<article class="plain"><div class="plain-in"><h1>${txt(`${xp}.title`, 'pageTitle')}</h1>${x.image || isEdit() ? `<div class="plain-img slot">${media(`${xp}.image`, 'pageImg')}</div>` : ''}<div class="plain-body">${txt(`${xp}.body`, 'pageBody', { multi: true })}</div><a class="back" href="#" data-act="back">← ${esc(ui('back'))}</a></div></article>`;
+    const xi = App.data.extras.indexOf(x), xp = `extras.${xi}`, tl = x.timeline;
+    const sub = tl && (tl.sub || isEdit()) ? `<p class="tl-sub">${txt(`${xp}.timeline.sub`, 'tlSub', { optional: true })}</p>` : '';
+    const body = !tl || x.body || isEdit() ? `<div class="plain-body">${txt(`${xp}.body`, 'pageBody', { multi: true, optional: !!tl })}</div>` : '';
+    return `<article class="plain${tl ? ' has-tl' : ''}"><div class="plain-in"><h1>${txt(`${xp}.title`, 'pageTitle')}</h1>${sub}${x.image || isEdit() ? `<div class="plain-img slot">${media(`${xp}.image`, 'pageImg')}</div>` : ''}${body}${tl ? renderTimeline(tl, `${xp}.timeline`) : ''}<a class="back" href="#" data-act="back">← ${esc(ui('back'))}</a></div></article>`;
   }
 
   App.render = function (keep) {

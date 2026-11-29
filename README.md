@@ -7,3 +7,4 @@
 - 網站：https://ebony0309.github.io/drift-and-roots/
 - 網站內的證件號碼、住址與電話均已遮蔽。
 - 字型：京華老宋体（王廷瑞）、Alice（SIL Open Font License 1.1）。
+- 背景音樂：'A Kind Of Hope' by Scott Buckley - released under CC-BY 4.0. www.scottbuckley.com.au

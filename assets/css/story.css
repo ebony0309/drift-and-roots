@@ -357,3 +357,101 @@ html.glow-on .cur-glow,html.glow-on .cur-dot{opacity:1}
   transition:transform .25s ease,border-color .25s,background .25s}
 html.glow-hot .cur-glow::before{transform:scale(1.7);border-color:rgba(255,255,255,.85);background:radial-gradient(circle,rgba(230,244,214,.35) 0%,rgba(150,190,120,.18) 50%,rgba(92,113,72,0) 72%)}
 html.glow-down .cur-glow::before{transform:scale(.8)}
+
+/* =========================================================
+   第五章人物介紹：一頁列出所有人物；意象圖放在每個人開頭，不加邊框
+   ========================================================= */
+.people,.tl-year,.tl-note,.tl-ch-t span{background-color:#C9D5BF;
+  background-image:var(--grain),
+    radial-gradient(ellipse 38% 55% at 80% 55%,rgba(247,250,243,.95),rgba(247,250,243,0) 75%),
+    radial-gradient(ellipse 78% 88% at 56% 50%,#DFE7D8 0%,#C6D3BB 58%,#A2B395 100%);
+  background-size:220px 220px,100% 100%,100% 100%;background-blend-mode:overlay,normal,normal;background-attachment:fixed}
+.people{color:var(--ink);padding:140px 24px 150px;display:flex;flex-direction:column;align-items:center}
+.person{width:1000px;max-width:100%;display:grid;grid-template-columns:250px minmax(0,1fr);gap:60px;align-items:start;padding:70px 0;border-top:1px solid rgba(43,38,35,.16)}
+.person:first-child{border-top:0;padding-top:0}
+.person:last-of-type{padding-bottom:0}
+.pp-img{aspect-ratio:4/5}
+.pp-img>img{width:100%;height:100%;object-fit:contain;mix-blend-mode:multiply}
+.pp-img>.frame{width:100%;height:100%;display:flex;align-items:center;justify-content:center;text-align:center;font-size:14px;color:rgba(43,38,35,.5)}
+.pp-body{padding-top:14px}
+.pp-name{font-size:2.1rem;font-weight:400;letter-spacing:.16em;line-height:1.3;margin:0 0 22px;color:var(--velvet)}
+.pp-text{font-size:1.18rem;line-height:1.95;text-align:justify}
+.pp-quote{margin-top:28px;padding-left:2em;font-size:1.4rem;line-height:1.7;letter-spacing:.14em;color:var(--velvet);text-wrap:balance}
+.people>.ed-add{margin-top:30px}
+
+/* =========================================================
+   雙軌年表（選單右邊的「年表」頁）
+   左欄：時代背景；右欄：黃循飛；中間：年份
+   ========================================================= */
+.plain.has-tl .plain-in{width:1180px}
+.plain.has-tl h1{margin-bottom:16px}
+.tl-sub{font-size:1.25rem;line-height:1.6;letter-spacing:.08em;color:#4F5F45;margin:0 0 30px}
+.has-tl .plain-body{margin-bottom:30px}
+.tl{position:relative;padding:0 0 40px}
+.tl::before{content:"";position:absolute;top:0;bottom:0;left:50%;width:1px;margin-left:-.5px;background:rgba(43,38,35,.42)}
+.tl-ch{position:relative}
+.tl-ch-t{position:relative;text-align:center;margin:0;padding:76px 0 8px;font-size:1.45rem;font-weight:400;line-height:1.4;letter-spacing:.04em}
+.tl-ch-t span{display:inline-block;padding:8px 28px;border:1px solid rgba(43,38,35,.38);border-radius:999px}
+.tl-heads{display:grid;grid-template-columns:minmax(0,1fr) 190px minmax(0,1fr);font-size:.95rem;letter-spacing:.2em;padding-top:10px}
+.tl-heads .h-l{text-align:right;padding-right:36px;color:#5E6B57}
+.tl-heads .h-r{padding-left:36px;color:var(--velvet)}
+.tl-row{position:relative;display:grid;grid-template-columns:minmax(0,1fr) 190px minmax(0,1fr);padding:26px 0 14px}
+.tl-axis{position:relative;text-align:center;padding-top:36px}
+.tl-dot{position:absolute;left:50%;top:12px;width:13px;height:13px;margin-left:-6.5px;border-radius:50%;background:var(--kale);box-shadow:0 0 0 5px rgba(223,231,216,.9)}
+.tl-row.has-l .tl-axis::before,.tl-row.has-r .tl-axis::after{content:"";position:absolute;top:18px;border-top:1px solid rgba(43,38,35,.22)}
+.tl-row.has-l .tl-axis::before{left:0;right:calc(50% + 15px)}
+.tl-row.has-r .tl-axis::after{right:0;left:calc(50% + 15px)}
+.tl-year{display:inline-block;padding:2px 10px;font-size:1.9rem;line-height:1.2;letter-spacing:.01em;white-space:pre-wrap}
+.tl-note{display:block;width:max-content;max-width:170px;margin:6px auto 0;padding:0 6px;font-size:.95rem;line-height:1.45;color:#5E6B57}
+.tl-side{min-width:0}
+.tl-l{padding-right:36px}
+.tl-r{padding-left:36px}
+.tl-l .tl-ev{margin-left:auto}
+.tl-ev{max-width:470px;padding:4px 0 8px}
+.tl-ev+.tl-ev{margin-top:22px}
+.tl-tag{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.tl-when{font-size:.95rem;line-height:1.5;color:#5E6B57;margin-bottom:2px}
+.tl-title{margin:0;font-size:1.32rem;font-weight:400;line-height:1.5;letter-spacing:.04em}
+.ev-l .tl-title{color:#4F5F45}
+.ev-r .tl-title{color:var(--velvet)}
+.tl-body{margin:6px 0 0;font-size:1.06rem;line-height:1.85;text-align:justify}
+.ev-l .tl-body{color:#3E3A36}
+.tl-src{border-top:1px solid rgba(43,38,35,.2);padding-top:36px}
+.tl-src h2{font-size:1.4rem;font-weight:400;margin:0 0 14px;letter-spacing:.06em}
+.tl-src ul{margin:0;padding:0;list-style:none}
+.tl-src li{padding:6px 0;font-size:.98rem;line-height:1.75;overflow-wrap:anywhere}
+.tl-src li b{font-weight:400;color:var(--velvet);margin-right:.9em}
+.tl-src a{color:#3C4F30;text-decoration:underline;text-underline-offset:3px}
+.plain.has-tl .back{border-bottom-color:var(--ink)}
+
+@media (max-width:767px){
+  .people{padding:90px 26px 110px}
+  .person{grid-template-columns:1fr;gap:18px;padding:52px 0}
+  .pp-img{width:190px;margin:0 auto}
+  .pp-body{padding-top:0}
+  .pp-name{text-align:center;font-size:1.7rem;margin-bottom:16px}
+  .pp-text{font-size:1.05rem}
+  .pp-quote{padding-left:0;text-align:center;font-size:1.12rem;letter-spacing:.04em}
+  .tl-sub{font-size:1.05rem}
+  .tl::before{left:12px}
+  .tl-ch-t{text-align:left;padding:46px 0 4px 34px;font-size:1.22rem}
+  .tl-ch-t span{display:inline;padding:0;border:0;background:none}
+  .tl-heads{display:none}
+  .tl-row{display:flex;flex-direction:column;padding:20px 0 6px}
+  .tl-axis{text-align:left;padding:0 0 0 34px}
+  .tl-dot{left:12px;top:9px}
+  .tl-row.has-l .tl-axis::before,.tl-row.has-r .tl-axis::after{display:none}
+  .tl-year{font-size:1.55rem;padding:0;background:none}
+  .tl-note{margin:2px 0 0;max-width:none;width:auto;padding:0;background:none}
+  .tl-r{order:1}
+  .tl-l{order:2}
+  .tl-l,.tl-r{padding:0 0 0 34px}
+  .tl-side:empty{display:none}
+  .tl-l .tl-ev{margin-left:0}
+  .tl-ev{max-width:none;margin-top:12px}
+  .tl-tag{position:static;width:auto;height:auto;clip:auto;display:block;font-size:.85rem;letter-spacing:.16em}
+  .ev-l .tl-tag{color:#5E6B57}
+  .ev-r .tl-tag{color:var(--velvet)}
+  .tl-title{font-size:1.18rem}
+  .tl-body{font-size:1rem}
+}

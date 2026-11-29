@@ -42,7 +42,7 @@
     return ref;
   }
   function refs(obj, out = []) {
-    if (typeof obj === 'string') { if (obj.startsWith('file:') || obj.startsWith('images/')) out.push(obj); }
+    if (typeof obj === 'string') { if (obj.startsWith('file:') || obj.startsWith('images/') || obj.startsWith('audio/')) out.push(obj); }
     else if (obj && typeof obj === 'object') Object.values(obj).forEach(v => refs(v, out));
     return out;
   }
@@ -183,7 +183,8 @@
       const tabs = [['basic', '基本資料'], ['pages', '頁面與選單'], ['foot', '頁尾與訂閱'], ['ui', '介面文字']];
       let h = `<div class="ed-tabs" role="tablist">${tabs.map(([k, n]) => `<button type="button" role="tab" data-ed="tab" data-k="${k}" aria-selected="${setTab === k}">${n}</button>`).join('')}</div>`;
       if (setTab === 'basic') h += inp('site.brand', '網站名稱（左上角）')
-        + fileRow('site.audio', '背景聲音（選用，訪客按左下角按鈕才會播放）', 'audio-up');
+        + fileRow('site.audio', '背景聲音（選用，訪客按左下角按鈕才會播放）', 'audio-up')
+        + inp('site.audioCredit', '背景聲音的出處', { ph: '例如：曲名 by 作者 - CC BY 4.0', note: '滑鼠停在聲音按鈕上時會顯示。使用 CC BY 授權的音樂時，記得也寫在參考資料頁。' });
       if (setTab === 'pages') h += `<p class="ed-help">上方選單依照這裡的順序排列。「狀態」選「即將推出」時，選單會顯示淡色數字和 coming soon，訪客不能點進去。每一頁的標題、小節與內容，請回到該頁直接修改。</p>`
         + D.pages.map((p, i) => `<div class="ed-card"><div class="ed-card-hd"><b>${p.kind === 'intro' ? '導言頁' : '章節頁'} ${i + 1}</b>${ctl('pages', i)}</div>
           <div class="ed-row">${inp(`pages.${i}.navLabel`, '選單上顯示的文字', { ph: p.kind === 'intro' ? '例如：導言' : '例如：01' })}
@@ -210,7 +211,7 @@
   /* ---------- 匯出網站 ---------- */
   const extOf = (b, name) => {
     const m = /\.([a-z0-9]{2,5})$/i.exec(name || ''); if (m) return m[1].toLowerCase();
-    return ({ 'image/jpeg': 'jpg', 'image/png': 'png', 'image/webp': 'webp', 'image/gif': 'gif', 'image/svg+xml': 'svg', 'video/mp4': 'mp4', 'video/webm': 'webm' })[b.type] || 'bin';
+    return ({ 'image/jpeg': 'jpg', 'image/png': 'png', 'image/webp': 'webp', 'image/gif': 'gif', 'image/svg+xml': 'svg', 'video/mp4': 'mp4', 'video/webm': 'webm', 'audio/mpeg': 'mp3', 'audio/mp4': 'm4a', 'audio/ogg': 'ogg', 'audio/wav': 'wav' })[b.type] || 'bin';
   };
   function pickFolder() {
     return new Promise(res => {
@@ -237,7 +238,7 @@
         zip.file(p, b.blob, { compression: 'STORE' });
       } else {
         try { if (location.protocol === 'file:') throw 0; const resp = await fetch(r); if (!resp.ok) throw 0; zip.file(r, await resp.blob(), { compression: 'STORE' }); map[r] = r; }
-        catch (_) { missing.push(r); }
+        catch (_) { if (!r.startsWith('audio/')) missing.push(r); }  // 聲音檔不在時保留原本的路徑，之後補上檔案就會播放
       }
     }
     // 字型等二進位檔（不在 files.js 裡）
@@ -278,10 +279,10 @@
       confirmBox('匯入後，目前畫面上的內容會換成 zip 裡的內容（可以按「復原」救回）。確定要匯入嗎？', async () => {
         const map = {};
         for (const r of new Set(refs(data))) {
-          if (!r.startsWith('images/')) continue;
+          if (!r.startsWith('images/') && !r.startsWith('audio/')) continue;
           const zf = zip.file(r); if (!zf) continue;
           const b = await zf.async('blob');
-          const type = ({ jpg: 'image/jpeg', jpeg: 'image/jpeg', png: 'image/png', webp: 'image/webp', gif: 'image/gif', svg: 'image/svg+xml', mp4: 'video/mp4', webm: 'video/webm' })[(r.split('.').pop() || '').toLowerCase()] || '';
+          const type = ({ jpg: 'image/jpeg', jpeg: 'image/jpeg', png: 'image/png', webp: 'image/webp', gif: 'image/gif', svg: 'image/svg+xml', mp4: 'video/mp4', webm: 'video/webm', mp3: 'audio/mpeg', m4a: 'audio/mp4', ogg: 'audio/ogg', wav: 'audio/wav' })[(r.split('.').pop() || '').toLowerCase()] || '';
           map[r] = await storeFile(new File([b], r.split('/').pop(), { type }));
         }
         const fix = o => { if (typeof o === 'string') return map[o] || o; if (Array.isArray(o)) return o.map(fix); if (o && typeof o === 'object') { const n = {}; for (const k in o) n[k] = fix(o[k]); return n; } return o; };
