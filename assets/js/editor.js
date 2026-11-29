@@ -258,8 +258,7 @@
     const out = fix(data); out.exportedAt = Date.now();
     zip.file('content/site-data.js', '/* 網站內容。這個檔案由編輯畫面「匯出網站」自動產生，一般不需要手動修改。 */\nwindow.SITE_DATA = ' + JSON.stringify(out, null, 1) + ';\n');
     const blob = await zip.generateAsync({ type: 'blob', compression: 'DEFLATE', compressionOptions: { level: 6 } });
-    const d = new Date(), pad = n => String(n).padStart(2, '0');
-    const name = `敘事網站_${d.getFullYear()}${pad(d.getMonth() + 1)}${pad(d.getDate())}-${pad(d.getHours())}${pad(d.getMinutes())}.zip`;
+    const name = 'drift-and-roots.zip';
     const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name; document.body.appendChild(a); a.click();
     setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 60000);
     // 讓草稿和匯出的網站視為同一版
