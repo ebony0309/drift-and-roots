@@ -238,7 +238,7 @@
         zip.file(p, b.blob, { compression: 'STORE' });
       } else {
         try { if (location.protocol === 'file:') throw 0; const resp = await fetch(r); if (!resp.ok) throw 0; zip.file(r, await resp.blob(), { compression: 'STORE' }); map[r] = r; }
-        catch (_) { if (!r.startsWith('audio/')) missing.push(r); }  // 聲音檔不在時保留原本的路徑，之後補上檔案就會播放
+        catch (_) { missing.push(r); }
       }
     }
     // 字型等二進位檔（不在 files.js 裡）
@@ -246,7 +246,7 @@
       try { if (location.protocol === 'file:') throw 0; const resp = await fetch(r); if (!resp.ok) throw 0; zip.file(r, await resp.blob(), { compression: 'STORE' }); }
       catch (_) { missing.push(r); }
     }
-    const pathMiss = missing.filter(r => r.startsWith('images/') || r.startsWith('assets/fonts/'));
+    const pathMiss = missing.filter(r => r.startsWith('images/') || r.startsWith('audio/') || r.startsWith('assets/fonts/'));
     if (pathMiss.length) {
       const picked = await pickFolder();
       for (const r of pathMiss) {
@@ -265,7 +265,7 @@
     // 讓草稿和匯出的網站視為同一版
     if (db) { try { lastSaved = out.exportedAt; await dbPut('kv', draftKey(), { data: JSON.parse(JSON.stringify(App.data)), savedAt: lastSaved }); dirty = false; status(); } catch (_) {} }
     const mb = (blob.size / 1048576).toFixed(1);
-    confirmBox(`已產生「${name}」（${mb} MB），請到瀏覽器的下載項目查看。` + (missing.length ? `\n\n有 ${missing.length} 個圖片找不到，匯出的網站裡這些位置會變回空框。` : '') + (inFrame ? '\n\n如果沒有出現下載，表示你正在線上預覽裡操作，預覽不允許下載。請改用下載到電腦的版本。' : '') + '\n\n下一步：解壓縮這個 zip，把裡面的檔案上傳到 GitHub，訪客才會看到更新。', null, { ok: '知道了', cancel: false });
+    confirmBox(`已產生「${name}」（${mb} MB），請到瀏覽器的下載項目查看。` + (missing.some(r => r.startsWith('audio/')) ? '\n\n背景音樂檔沒有找到，匯出的網站裡不會有音樂。' : '') + (missing.filter(r => !r.startsWith('audio/')).length ? `\n\n有 ${missing.filter(r => !r.startsWith('audio/')).length} 個圖片找不到，匯出的網站裡這些位置會變回空框。` : '') + (inFrame ? '\n\n如果沒有出現下載，表示你正在線上預覽裡操作，預覽不允許下載。請改用下載到電腦的版本。' : '') + '\n\n下一步：解壓縮這個 zip，把裡面的檔案上傳到 GitHub，訪客才會看到更新。', null, { ok: '知道了', cancel: false });
   }
 
   /* ---------- 匯入之前匯出的 zip ---------- */
