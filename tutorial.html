@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:,">
+<title>敘事模板使用教學</title>
+<style>
+:root{--ink:#161726;--orange:#B5532A;--bg:#F4F4F6;--line:#DCDDE3;--blue:#3D5A80}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.75 "Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif}
+.wrap{max-width:860px;margin:0 auto;padding:40px 20px 80px}
+h1{font-size:30px;line-height:1.3;margin:0 0 8px}
+.lead{color:#5D6D7E;margin:0 0 24px}
+nav.toc{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 36px}
+nav.toc a{background:#fff;border:1px solid var(--line);border-radius:20px;padding:6px 14px;color:var(--ink);text-decoration:none;font-size:15px}
+nav.toc a:hover{border-color:var(--orange);color:var(--orange)}
+h2{font-size:23px;margin:48px 0 6px;padding-top:8px;border-top:3px solid var(--orange)}
+h2 small{display:block;font-size:15px;font-weight:400;color:#5D6D7E}
+ol.steps{list-style:none;padding:0;margin:18px 0 0;counter-reset:s}
+ol.steps>li{counter-increment:s;background:#fff;border:1px solid var(--line);border-radius:10px;padding:14px 16px 14px 58px;margin-bottom:12px;position:relative}
+ol.steps>li::before{content:counter(s);position:absolute;left:16px;top:14px;width:28px;height:28px;border-radius:50%;background:var(--orange);color:#fff;font-weight:700;display:flex;align-items:center;justify-content:center;font-size:15px}
+.where,.see{display:block}
+.where b,.see b{display:inline-block;font-size:13px;border-radius:4px;padding:0 6px;margin-right:6px;vertical-align:1px}
+.where b{background:#E8F1F8;color:#2F6A99}
+.see b{background:#FDEBDF;color:#B4441A}
+.see{margin-top:4px}
+.note{background:#FFF3D6;border-radius:8px;padding:10px 14px;margin:14px 0;font-size:15px}
+.warn{background:#FDE3DA;border-radius:8px;padding:10px 14px;margin:14px 0;font-size:15px}
+kbd,.btn{display:inline-block;background:#23313F;color:#fff;border-radius:5px;padding:0 7px;font-size:14px;line-height:1.6;font-family:inherit}
+.btn.o{background:var(--orange)}
+code{background:#fff;border:1px solid var(--line);border-radius:4px;padding:0 5px;font-size:14px}
+pre.tree{background:#fff;border:1px solid var(--line);border-radius:8px;padding:12px 14px;font-size:14px;line-height:1.6;overflow-x:auto}
+table{width:100%;border-collapse:collapse;background:#fff;border-radius:10px;overflow:hidden;font-size:15px;margin-top:14px}
+th,td{border-bottom:1px solid var(--line);padding:9px 12px;text-align:left;vertical-align:top}
+th{background:#F4EBD6;font-weight:700}
+td.no{color:#8C96A0}
+td.yes{color:var(--orange);font-weight:700}
+a{color:var(--blue)}
+@media (max-width:600px){ol.steps>li{padding-left:50px}h1{font-size:26px}table{font-size:14px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>敘事模板使用教學</h1>
+<p class="lead">這份教學分成三段。照著「點哪裡」做，再對照「完成後會看到」確認有沒有成功。建議使用 Chrome 或 Edge。</p>
+<nav class="toc"><a href="#first">一、第一次打開網站</a><a href="#own">二、第一次換成自己的內容</a><a href="#blocks">版面區塊</a><a href="#share">三、第一次分享給別人</a><a href="#where">哪些動作別人看得到？</a><a href="#trouble">遇到問題</a></nav>
+
+<h2 id="first">一、第一次打開網站<small>下載、解壓縮，分別打開訪客畫面和編輯畫面</small></h2>
+<ol class="steps">
+<li><span class="where"><b>點哪裡</b>在對話裡點網站的 zip 檔案卡片，按下載。</span>
+<span class="see"><b>完成後會看到</b>電腦的「下載」資料夾裡多了一個 zip 檔。</span></li>
+<li><span class="where"><b>點哪裡</b>在 zip 檔上按滑鼠右鍵 →「全部解壓縮…」→ 按「解壓縮」。</span>
+<span class="see"><b>完成後會看到</b>多了一個同名的資料夾，打開後裡面有 <code>index</code>、<code>edit</code>、<code>tutorial</code> 三個網頁檔，還有 <code>assets</code> 和 <code>content</code> 兩個資料夾。</span>
+<div class="note">不要在 zip 裡直接雙擊網頁檔。那樣網頁會讀不到其他檔案，畫面會壞掉。一定要先解壓縮。</div></li>
+<li><span class="where"><b>點哪裡</b>雙擊 <code>index</code>（訪客畫面）。如果打開的不是 Chrome 或 Edge，就在檔案上按右鍵 →「開啟檔案」→ 選 Chrome 或 Edge。</span>
+<span class="see"><b>完成後會看到</b>深色畫面中間有大大的「［Title］」和「［頁面標題］」。往下捲會看到 Sections 目錄、小節標題、全幅圖片等版面，裡面都是「［待填內文］」這類空白標記，這是正常的，等你填入內容。</span></li>
+<li><span class="where"><b>點哪裡</b>回到資料夾，雙擊 <code>edit</code>（編輯畫面）。</span>
+<span class="see"><b>完成後會看到</b>最上面多了一條深藍色工具列，左邊寫著「編輯畫面」。黃色虛線框起來的地方都可以點進去打字。編輯時捲動特效會暫停，圖片一張張排開，方便修改；想看特效請按「預覽訪客畫面」。</span>
+<div class="note">Windows 常會隱藏副檔名，所以檔名只顯示 <code>index</code>、<code>edit</code>。它們其實是 <code>index.html</code>、<code>edit.html</code>。</div></li>
+</ol>
+
+<h2 id="own">二、第一次換成自己的內容<small>改一個小節標題、放一張背景照片、填圖說，然後儲存並確認</small></h2>
+<div class="warn">放照片前，先把身分證字號、地址、電話等個資遮好。家書和私人文件要先問過家人。編輯畫面不會幫你遮蓋。</div>
+<ol class="steps">
+<li><span class="where"><b>點哪裡</b>在編輯畫面往下捲，經過目錄後會看到一條黃色的小節列，寫著「小節 1」。下面有很大的「1」和「［小節標題］」。點「［小節標題］」，打上你的小節名稱。</span>
+<span class="see"><b>完成後會看到</b>標題換成你打的字。往上捲回目錄，第 1 張卡片下面的名稱也一起變了。打錯可以按工具列的 <span class="btn">↶ 復原</span>。</span></li>
+<li><span class="where"><b>點哪裡</b>小節列上的「這一節的背景：上傳圖片」。第一次會跳出個資提醒，確認後按「我已確認，選擇檔案」，再選一張照片。</span>
+<span class="see"><b>完成後會看到</b>小節列顯示「這一節的背景（圖片）」，小節標題後面的畫面換成你的照片。目錄縮圖沒另外放圖時，也會用這張。長邊超過 3200 像素的照片會等比例縮小，不會裁切。</span></li>
+<li><span class="where"><b>點哪裡</b>小節標題下方右邊的黑色小框：「［背景圖說］」填圖說，「［來源］」填出處。</span>
+<span class="see"><b>完成後會看到</b>黑框裡出現你填的文字。按「預覽訪客畫面」往下捲，會看到黑色遮罩慢慢退開、露出照片，圖說在右下角。</span>
+<div class="note">無法確認的年份、地點，請自己在文字裡註明「待考證」或「推測」。編輯畫面不會自動判斷。</div></li>
+<li><span class="where"><b>點哪裡</b>工具列的 <span class="btn">儲存草稿</span>。</span>
+<span class="see"><b>完成後會看到</b>工具列左邊顯示「草稿已存」和時間。其實每次修改後約 1 秒也會自動儲存。</span></li>
+<li><span class="where"><b>點哪裡</b>把這個分頁關掉，再回資料夾雙擊 <code>edit</code>。</span>
+<span class="see"><b>完成後會看到</b>畫面下方出現「已打開 … 儲存的草稿」。往下捲到第 1 小節，標題、照片、圖說都還在，表示存檔成功。</span>
+<div class="note">這時雙擊 <code>index</code> 還是空白的，這是正常的。草稿只存在「這台電腦的這個瀏覽器」裡，要讓訪客畫面也更新，需要做下一段的「匯出網站」。想先看看訪客會看到什麼，可以按工具列的 <span class="btn">預覽訪客畫面</span>。</div></li>
+</ol>
+<h2 id="blocks">補充：版面區塊怎麼用<small>每個小節的最下方，黃色區域可以加入下面七種區塊</small></h2>
+<table>
+<tr><th>區塊</th><th>訪客看到的效果</th></tr>
+<tr><td>文字段落</td><td>置中的一欄文字，疊在小節背景上。可勾「黑色底」改成黑底。</td></tr>
+<tr><td>全幅圖片輪播</td><td>圖片滿版固定在畫面上，往下捲時下一張慢慢淡入，圖說在右下角。</td></tr>
+<tr><td>左右分欄（文字＋圖片）</td><td>一邊文字固定不動，另一邊圖片依序淡入，白色標籤從中間捲過。按「左右對調」可以換邊。</td></tr>
+<tr><td>年份分欄</td><td>左邊捲過一個個年份和白色說明框，右邊固定一張圖片和說明。</td></tr>
+<tr><td>四格影片</td><td>四支影片排成田字，畫面固定後慢慢放大到滿版。中間按鈕開關聲音。</td></tr>
+<tr><td>卡片列</td><td>一排直式圖片卡，畫面固定後一張張出現。</td></tr>
+<tr><td>三欄圖片</td><td>三張直幅圖片並排，畫面固定後依序蓋上半透明說明。</td></tr>
+</table>
+<p class="note">選單上的章節要開放或顯示 coming soon、頁尾、訂閱區和按鈕上的固定文字，都在工具列的「網站設定」裡修改。</p>
+
+<h2 id="share">三、第一次分享給別人（GitHub Pages）<small>全部在 GitHub 網頁上操作，不需要安裝程式</small></h2>
+<div class="warn">免費版 GitHub Pages 的網站和檔案都是公開的。上傳前再確認一次：沒有未遮蔽的個資，也沒有家人不同意公開的信件。</div>
+<ol class="steps">
+<li><span class="where"><b>點哪裡</b>在編輯畫面按工具列的 <span class="btn o">匯出網站</span>。</span>
+<span class="see"><b>完成後會看到</b>跳出「已產生『敘事網站_日期.zip』」的訊息，「下載」資料夾裡多了這個 zip。它就是包含所有圖片的完整網站。</span></li>
+<li><span class="where"><b>點哪裡</b>把這個 zip「全部解壓縮」，打開新資料夾裡的 <code>index</code>。</span>
+<span class="see"><b>完成後會看到</b>網站已經是你的內容。確認沒問題再繼續。</span></li>
+<li><span class="where"><b>點哪裡</b>到 github.com 登入（沒有帳號就先註冊）。右上角「＋」→「New repository」。Repository name 輸入英文名稱，例如 <code>family-story</code>；選 <b>Public</b>；勾選「Add a README file」；按「Create repository」。</span>
+<span class="see"><b>完成後會看到</b>新的 repository 頁面，裡面只有一個 <code>README.md</code>。</span></li>
+<li><span class="where"><b>點哪裡</b>按「Add file」→「Upload files」。打開第 2 步解壓縮的資料夾，選取資料夾「裡面」的全部東西，整批拖進 GitHub 網頁的上傳區，等檔案列表跑完，按最下面的綠色「Commit changes」。</span>
+<span class="see"><b>完成後會看到</b>repository 第一層直接出現 <code>index.html</code>，像這樣：</span>
+<pre class="tree">README.md
+index.html      ← 一定要在第一層
+edit.html
+tutorial.html
+assets/
+content/
+images/         ← 有放圖片才會有</pre>
+<div class="note">如果第一層看到的是一個資料夾（例如「敘事網站_2026…」），而不是 <code>index.html</code>，表示拖錯了一層。要打開那個資料夾，拖它「裡面」的東西。<br>網頁上傳一次最多 100 個檔案，單一檔案不能超過 25 MB。圖片很多時，先傳其他東西，再進到 <code>images</code> 資料夾裡分批上傳圖片。</div></li>
+<li><span class="where"><b>點哪裡</b>repository 上方的「Settings」→ 左邊選單的「Pages」→「Build and deployment」下的 Source 選「Deploy from a branch」→ Branch 選 <code>main</code>，旁邊的資料夾選 <code>/(root)</code> → 按「Save」。</span>
+<span class="see"><b>完成後會看到</b>設定被儲存。網站需要幾分鐘建置。</span></li>
+<li><span class="where"><b>點哪裡</b>等 1 到 5 分鐘，重新整理 Pages 設定頁。</span>
+<span class="see"><b>完成後會看到</b>頁面上方出現網站網址，格式是 <code>https://你的帳號.github.io/family-story/</code>，旁邊有「Visit site」。點開就是公開的網站，可以把這個網址傳給別人。</span></li>
+<li><span class="where"><b>之後要更新：</b>在編輯畫面改好 → <span class="btn o">匯出網站</span> → 解壓縮 → 到 GitHub 的 repository 頁面按「Add file」→「Upload files」→ 一樣拖入資料夾裡面的全部東西 →「Commit changes」。</span>
+<span class="see"><b>完成後會看到</b>同名的檔案被新版取代。等幾分鐘後重新整理網站（按 <kbd>Ctrl</kbd>+<kbd>F5</kbd> 強制重新整理），訪客就會看到新內容。</span></li>
+</ol>
+
+<h2 id="where">哪些動作別人看得到？</h2>
+<table>
+<tr><th>你做的動作</th><th>存在哪裡</th><th>訪客看得到嗎</th></tr>
+<tr><td>在編輯畫面打字、上傳圖片</td><td>這台電腦的這個瀏覽器（自動存草稿）</td><td class="no">看不到</td></tr>
+<tr><td>按「儲存草稿」</td><td>同上</td><td class="no">看不到</td></tr>
+<tr><td>按「預覽訪客畫面」</td><td>只是切換畫面，不另外存檔</td><td class="no">看不到</td></tr>
+<tr><td>按「匯出網站」</td><td>電腦「下載」資料夾裡的 zip</td><td class="no">看不到</td></tr>
+<tr><td>解壓縮後打開 <code>index</code></td><td>你的電腦</td><td class="no">只有你看得到</td></tr>
+<tr><td>上傳到 GitHub 並按「Commit changes」</td><td>GitHub（公開）</td><td class="yes">等幾分鐘後看得到</td></tr>
+</table>
+
+<h2 id="trouble">遇到問題</h2>
+<ol class="steps">
+<li><span class="where"><b>換電腦或換瀏覽器後，草稿不見了</b></span>
+<span class="see"><b>怎麼做</b>草稿不會跟著電腦或瀏覽器移動。打開 <code>edit</code> → 工具列「更多」→「匯入之前匯出的網站 zip」，選最近一次匯出的 zip，內容和圖片都會回來。所以每次編輯完，建議都匯出一次留底。</span></li>
+<li><span class="where"><b>匯出時要求選資料夾</b></span>
+<span class="see"><b>怎麼做</b>表示網站裡有之前匯出的圖片，編輯畫面需要讀取它們。選「有 <code>index</code> 的那一層資料夾」即可。瀏覽器問是否上傳時按允許，檔案只在你的電腦裡讀取，不會傳到網路上。</span></li>
+<li><span class="where"><b>打開 <code>edit</code> 時問要用「網站檔」還是「草稿」</b></span>
+<span class="see"><b>怎麼做</b>表示這個資料夾的網站檔比電腦裡的草稿新（例如在別台電腦匯出的版本）。通常選「用網站檔（較新）」。</span></li>
+<li><span class="where"><b>線上預覽連結按「匯出網站」沒有下載</b></span>
+<span class="see"><b>怎麼做</b>線上預覽只能試操作，不允許下載。請用下載到電腦的版本。</span></li>
+<li><span class="where"><b>刪錯東西</b></span>
+<span class="see"><b>怎麼做</b>馬上按工具列的 <span class="btn">↶ 復原</span>，可以一步一步退回。</span></li>
+</ol>
+</div>
+</body>
+</html>

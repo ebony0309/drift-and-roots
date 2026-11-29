@@ -1,0 +1,152 @@
+/* 編輯畫面專用的樣式（訪客畫面不會載入這個檔案） */
+body.editing{--top:46px;padding-top:46px}
+.ed-tb{position:fixed;left:0;right:0;top:0;height:46px;z-index:1200;background:#1E1A19;color:#fff;display:flex;align-items:center;gap:12px;padding:0 12px;font-size:14px;box-shadow:0 2px 8px rgba(0,0,0,.25)}
+.ed-brand{font-size:15px;white-space:nowrap}
+.ed-status{color:#B9C7D3;font-size:13px;white-space:nowrap;min-width:9em}
+.ed-tb-btns{display:flex;gap:6px;margin-left:auto;overflow-x:auto;scrollbar-width:none}
+.ed-tb button{background:rgba(255,255,255,.1);color:#fff;border:1px solid rgba(255,255,255,.25);border-radius:6px;padding:6px 12px;font-size:14px;white-space:nowrap;cursor:pointer}
+.ed-tb button:hover{background:rgba(255,255,255,.22)}
+.ed-tb button.hot{background:#7F0F12;border-color:#7F0F12}
+.ed-more{position:fixed;top:46px;right:10px;z-index:1201;background:#fff;color:#2C3E50;border-radius:8px;box-shadow:0 6px 24px rgba(0,0,0,.25);padding:6px;display:flex;flex-direction:column;min-width:260px}
+.ed-more[hidden]{display:none}
+.ed-more button,.ed-more a{all:unset;cursor:pointer;padding:10px 12px;border-radius:6px;font-size:14px}
+.ed-more button:hover,.ed-more a:hover{background:#EEF2F5}
+body.previewing .ed-tb{background:#550B0B}
+
+/* 可以直接打字的地方 */
+.ed{outline:1px dashed rgba(70,134,186,.55);outline-offset:2px;border-radius:2px;cursor:text;min-width:2em;display:inline-block;max-width:100%}
+
+/* 可以直接打字的地方 */
+.ed{outline:1px dashed rgba(255,198,107,.55);outline-offset:2px;border-radius:2px;cursor:text;min-width:2em;display:inline-block;max-width:100%}
+.ed-multi{display:block;white-space:pre-wrap}
+.ed:hover{outline-color:#FFC66B}
+.ed:focus{outline:2px solid #FFC66B;background:rgba(255,255,255,.08)}
+.ed:empty::before{content:attr(data-ph);opacity:.45;pointer-events:none}
+.lab .ed:focus,.yr-box .ed:focus{background:rgba(0,0,0,.05)}
+
+/* 編輯時關掉捲動特效，所有東西直接排開，方便修改 */
+.editing .nav{transform:none!important}
+.editing .bg-mask{opacity:.55!important}
+.editing .slide,.editing .card,.editing .tover{opacity:1!important;pointer-events:auto!important}
+.editing .slide{position:relative;height:70vh;margin-bottom:12px}
+.editing .split .slide{height:auto;min-height:60vh}
+.editing .split-text{position:relative;height:auto;min-height:60vh}
+.editing .slide-cap{height:auto;display:flex;justify-content:flex-end;padding:0 20px 20px;margin-top:-90px}
+.editing .slide-cap .fig-caption{position:static}
+.editing .slide-lab{height:auto;padding:0 80px 20px}
+.editing .lab{transform:none;margin-top:0}
+.editing .pin{height:auto}
+.editing .pin-in{position:relative;height:auto;min-height:80vh;overflow:visible}
+.editing .four{transform:none;height:80vh}
+.editing .triple{height:80vh}
+.editing .tover{background:rgba(0,0,0,.55)}
+.editing .proc-wrap{height:auto}
+.editing .proc{position:relative;height:40vh}
+.editing .ts-group{padding:12vh 20px}
+.editing .title-group{height:70vh}
+.editing .hero{height:80vh}
+
+/* 圖片上的按鈕 */
+.ed-img{position:absolute;left:8px;top:8px;z-index:6;display:flex;gap:4px;flex-wrap:wrap}
+.ed-img button,.ed-add,.ed-ctl button{font:500 13px/1 "Noto Sans TC",system-ui,sans-serif;background:#fff;color:#1d2433;border:1px solid rgba(44,62,80,.35);border-radius:5px;padding:6px 9px;cursor:pointer;box-shadow:0 1px 3px rgba(0,0,0,.2)}
+.ed-img button:hover,.ed-add:hover,.ed-ctl button:hover{border-color:#7F0F12;color:#7F0F12}
+.bg-media .ed-img{left:30px;top:auto;bottom:40px;position:absolute}
+.sec-bg{z-index:0}
+.editing .sec-bg .ed-img{pointer-events:auto}
+.ed-add{display:inline-block;margin:10px 6px 10px 0;border-style:dashed;padding:9px 14px}
+
+/* 排序與刪除 */
+.ed-ctl{position:absolute;right:10px;top:10px;z-index:7;display:flex;gap:3px;align-items:center;background:rgba(255,255,255,.92);border-radius:6px;padding:3px 4px}
+.ed-ctl b{font:500 12px/1 "Noto Sans TC",system-ui,sans-serif;color:#3b475a;margin:0 4px}
+.ed-ctl button{padding:4px 7px;font-size:12px;box-shadow:none}
+.ed-ctl.inline,.inline-ctl{position:static;display:inline-flex;margin:0 0 6px}
+.inline-ctl{background:none;padding:0;opacity:.6}
+.ts-p:hover>.inline-ctl{opacity:1}
+.card,.tcol,.yr-num,.slide{position:relative}
+.yr-num .ed-ctl{position:static;margin:0 auto 6px;width:max-content}
+.card .ed-ctl{position:static;margin-bottom:4px;flex-wrap:wrap}
+.ed-block{position:relative;border-top:2px dashed rgba(255,198,107,.35)}
+.ed-blockbar{position:sticky;top:calc(var(--top) + 76px);z-index:20;display:flex;gap:10px;align-items:center;padding:6px 10px;height:0;overflow:visible}
+.ed-blockbar .ed-ctl{position:static;box-shadow:0 2px 8px rgba(0,0,0,.3)}
+.ed-blockbar .ed-chk{background:rgba(255,255,255,.92);color:#1d2433;border-radius:6px;padding:4px 8px;margin:0;align-self:flex-start;margin-top:12px}
+.ed-blockbar .ed-ctl{margin-top:12px}
+.ed-secbar{position:relative;z-index:5;display:flex;gap:16px;align-items:center;flex-wrap:wrap;padding:12px 20px;background:rgba(255,255,255,.08);border-top:3px solid #FFC66B}
+.ed-secbar .ed-ctl{position:static}
+.ed-mini-f{display:flex;align-items:center;gap:10px;font-size:14px}
+.ed-mini-f small{opacity:.7;font-size:12px}
+.ed-thumb.slot{width:120px;height:80px;display:block;border-radius:3px;overflow:hidden}
+.ed-thumb.slot>img{width:100%;height:100%;object-fit:cover}
+.ed-thumb .ed-img{left:4px;top:4px}
+.ed-addblock{position:relative;z-index:5;padding:20px;background:rgba(255,198,107,.08);border-top:1px dashed rgba(255,198,107,.5);border-bottom:1px dashed rgba(255,198,107,.5)}
+.ed-addblock b{display:block;font-size:14px;margin-bottom:4px}
+.ed-addsec{padding:30px 20px;text-align:center}
+.ed-note{font-size:13px;opacity:.7}
+.ed-chk{display:inline-flex;align-items:center;gap:6px;margin:4px 12px 4px 0;font-size:14px;cursor:pointer}
+.split-text>div{width:100%}
+.editing .hover-cap{opacity:1;position:static;background:none;padding:6px 0 0}
+.editing .vcell .ed-img{top:8px}
+.editing .tbg .ed-img{top:auto;bottom:12px}
+.editing .tcol .ed-ctl{top:auto;bottom:60px}
+/* 設定視窗與確認視窗 */
+.ed-modal{position:fixed;inset:0;z-index:1300;background:rgba(20,28,36,.45);display:flex;align-items:flex-start;justify-content:center;padding:70px 16px 24px;overflow-y:auto}
+.ed-box{background:#fff;color:#2C3E50;border-radius:12px;width:min(560px,100%);box-shadow:0 20px 60px rgba(0,0,0,.3);font-size:15px}
+.ed-box.wide{width:min(860px,100%)}
+.ed-box.small{width:min(440px,100%);margin-top:12vh}
+.ed-box-hd{display:flex;align-items:center;justify-content:space-between;padding:14px 18px;border-bottom:1px solid #E6EAEE;position:sticky;top:0;background:#fff;border-radius:12px 12px 0 0;z-index:2}
+.ed-box-hd b{font-size:17px}
+.ed-x{font-size:18px;padding:4px 8px;cursor:pointer}
+.ed-box-bd{padding:16px 18px 22px;max-height:calc(100vh - 160px);overflow-y:auto}
+.ed-box.small .ed-box-bd{max-height:none}
+.ed-msg{white-space:pre-line;line-height:1.7;margin-bottom:18px}
+.ed-btns{display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap}
+.ed-b{background:#7F0F12;color:#fff;border:1px solid #7F0F12;border-radius:6px;padding:9px 16px;font-size:15px;cursor:pointer}
+.ed-b.ghost{background:#fff;color:#2C3E50;border-color:#C9D1D8}
+.ed-b:hover{filter:brightness(1.05)}
+.ed-tabs{display:flex;gap:4px;border-bottom:1px solid #E6EAEE;margin:-4px 0 16px;flex-wrap:wrap}
+.ed-tabs button{padding:9px 14px;font-size:15px;border-bottom:3px solid transparent;cursor:pointer;color:#5D6D7E}
+.ed-tabs button[aria-selected=true]{border-color:#7F0F12;color:#2C3E50;font-weight:700}
+.ed-f{margin-bottom:14px}
+.ed-l{display:block;font-size:13px;color:#5D6D7E;margin-bottom:4px}
+.ed-two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.ed-two label{font-size:12px;color:#8C96A0;display:grid;gap:3px}
+.ed-f input[type=text],.ed-f textarea{width:100%;font:15px/1.5 var(--sans);color:#2C3E50;border:1px solid #C9D1D8;border-radius:6px;padding:7px 9px;background:#fff}
+.ed-f textarea{resize:vertical}
+.ed-f input:focus,.ed-f textarea:focus{outline:2px solid #7F0F12;border-color:transparent}
+.ed-imgf{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+.ed-imgf .ed-l{flex-basis:100%;margin:0}
+.ed-imgf small{flex-basis:100%;font-size:12px;color:#8C96A0}
+.ed-thumb{width:84px;height:56px;border:1px dashed #C9D1D8;border-radius:6px;display:flex;align-items:center;justify-content:center;overflow:hidden;background:#F5F7F8}
+.ed-thumb img{max-width:100%;max-height:100%;object-fit:contain}
+.ed-thumb i{font-style:normal;font-size:12px;color:#AAB4BE}
+.ed-card{border:1px solid #E6EAEE;border-radius:10px;padding:12px 14px;margin-bottom:14px}
+.ed-card-hd{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+.ed-sub{background:#F5F7F8;border-radius:8px;padding:10px 12px;margin-top:6px}
+.ed-row{display:flex;align-items:flex-end;gap:10px;margin-bottom:6px}
+.ed-row>.ed-f{flex:1;margin-bottom:6px}
+.ed-row>.ed-ctl,.ed-row>.ed-go{margin-bottom:12px}
+.ed-n{font-size:13px;color:#8C96A0;margin-bottom:16px;width:2.4em}
+.ed-go{font-size:13px;color:var(--blue);text-decoration:underline;white-space:nowrap}
+.ed-help{font-size:13px;color:#5D6D7E;background:#FFF7E6;border-radius:6px;padding:8px 10px;margin-bottom:14px;line-height:1.6}
+
+#ed-toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,20px);z-index:1400;background:#23313F;color:#fff;padding:11px 18px;border-radius:8px;font-size:14px;max-width:min(640px,92vw);line-height:1.6;opacity:0;visibility:hidden;transition:.25s}
+#ed-toast.on{opacity:1;visibility:visible;transform:translate(-50%,0)}
+
+@media (max-width:900px){
+  body.editing{--top:46px}
+  .ed-brand,.ed-status{display:none}
+  .ed-tb-btns{margin-left:0}
+  .ed-two{grid-template-columns:1fr}
+  .ed-pagebar{margin:64px 12px 0}
+  .ed-panel{margin:0 12px 16px}
+  .ed-addsec{padding:16px}
+  .ed-ctl{opacity:1}
+}
+
+.ed-f select{font:15px/1.4 "Noto Sans TC",system-ui,sans-serif;padding:7px 9px;border:1px solid #C9D1D8;border-radius:6px;background:#fff;color:#2C3E50}
+.ed-small{display:block;font-size:12px;color:#8C96A0;margin-top:4px;line-height:1.5}
+.ed-box,.ed-more{font-family:"Noto Sans TC",system-ui,sans-serif}
+.ed-row{flex-wrap:wrap}
+
+.bg-media .ed-img{display:none}
+.ed-bgctl button{font:500 13px/1 "Noto Sans TC",system-ui,sans-serif;background:#fff;color:#1d2433;border:1px solid rgba(44,62,80,.35);border-radius:5px;padding:6px 9px;cursor:pointer}
+.ed-bgctl button:hover{border-color:#7F0F12;color:#7F0F12}
